@@ -85,3 +85,8 @@ You will need to find ways to scrape data from websites (Python is mostly used f
 * [luca.co.in scraper](https://github.com/joicemjoseph/luca-science-dictionary-scraper)
 * [Newspaper website scraper](https://github.com/vanangamudi/newspaper-crawler-scripts)
 * [Instagram scraper](https://gist.github.com/subins2000/3e0934fd6f62483e3d0a65852515e4f0)
+
+Public datasets:
+* [AI4Bharat-IndicNLP Dataset](https://github.com/AI4Bharat/indicnlp_corpus)
+* [IndicNLP](https://indicnlp.org/)
+* [SMC Corpus](https://gitlab.com/smc/corpus/-/tree/master)
