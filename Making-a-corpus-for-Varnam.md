@@ -67,3 +67,7 @@ ml-wikipedia-article-kerala.txt
 The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. Such files are available here (for now):
 * https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
 * https://kde.smc.org.in:8123/packs/ml/ml-basic/ml-basic-1/download
+
+Depending on where the data is collected from, we can divide these frequency report files. Examples: 
+* `ml-wikipedia-pack` (Words sourced from wikipedia)
+* `ml-luca-pack` (Science related words sourced from [luca.co.in](https://github.com/joicemjoseph/luca-science-dictionary-scraper))
