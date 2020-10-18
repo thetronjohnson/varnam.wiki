@@ -75,9 +75,10 @@ ml-wikipedia-article-kerala.txt
     * Sort
     * Count unique occurences (frequency) of words
     * Sort by the occurence number (frequency)
-  * Use a [text editor](https://askubuntu.com/questions/28847/text-editor-to-edit-large-4-3-gb-plain-text-file) to display & edit large files. The report will be big and might have errors. You will have to fix this. Some suggestions :
-    * Remove words that have less frequency (Perhaps lesser than 40 or 50 ?)
-    * Some words that have spelling mistakes might reach a higher frequency, find them and remove
+* Use a [text editor](https://askubuntu.com/questions/28847/text-editor-to-edit-large-4-3-gb-plain-text-file) to display & edit large files. The report will be big and might have errors. You will have to fix this. Some suggestions :
+  * Remove words that have less frequency (Perhaps lesser than 40 or 50 ?)
+  * Some words that have spelling mistakes might reach a higher frequency, find them and remove
+  * Remember that errored words will later turn out to be suggestions in varnam, so be cautious ! :)
 
 The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. Such files are available here (for now):
 * https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
