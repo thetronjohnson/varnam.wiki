@@ -15,7 +15,7 @@
 ### Ordinary File [Learn]
 
 Varnam can import Indic language words from a file :
-```
+```bash
 varnamc -s ml --learn-from-file filename.txt
 ```
 `filename.txt` can be any kind of file, an HTML web page or any digital file where there are words to learn. Varnam finds words, calculate the frequency of that word in the file and learns from it. The **frequency determines the confidence** of that word i.e if the word "ഒരിക്കൽ" (orikkal) is found in the file 100 times and "ഒരിടത്ത്" (oriTathth) is found 50 times, then after learning, `varnamc -s ml -t ori` gives :
@@ -34,7 +34,7 @@ A frequency file looks like this (`<word> <frequency>`) :
 ഒരിടത്ത് 50
 ```
 This file can be imported to Varnam with the same command :
-```
+```bash
 varnamc -s ml --learn-from-file word-frequency.txt
 ```
 What's different here is that the second frequency value is already calculated. These files are available [here](https://github.com/varnamproject/libvarnam#word-corpus).
@@ -44,14 +44,43 @@ What's different here is that the second frequency value is already calculated. 
 Importing words using the two options above can be slow depending on the number of words, because Varnam has to learn and make patterns from each of those words.
 
 An alternative is to import trained files. A trained file is an output from an existing Varnam installation. You can get an export from your Varnam installation with :
-```
+```bash
 mkdir folder
 varnamc -s ml --export-full -d folder
 ```
-Exporting might take a lot of time depending on the amount of words your Varnam installation have.
+Exporting might take a lot of time depending on the amount of words your Varnam installation have. The exported file is in JSON format. Sample :
+```json
+[
+  {
+    "word": "എന്നു",
+    "confidence": 13079,
+    "patterns": [
+      {
+        "pattern": "ennu",
+        "learned": 1
+      }
+    ]
+  },
+  {
+    "word": "എന്ന",
+    "confidence": 12933,
+    "patterns": [
+      {
+        "pattern": "enna",
+        "learned": 1
+      },
+      {
+        "pattern": "ennaa",
+        "learned": 0
+      }
+    ]
+  },
+  ...
+]
+```
 
 The exported files can be imported to another Varnam installation with :
-```
+```bash
 varnamc -s ml --import-learnings-from 0.words.txt
 ```
 This import will be considerably faster than importing using the learn methods above.
