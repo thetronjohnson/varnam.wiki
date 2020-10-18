@@ -150,8 +150,6 @@ Here are the steps to make a trained file :
 * Make a folder for our pack (`ml-basic`)
 ```
 mkdir ml-basic
-mkdir ml-basic/1 # first version of the pack
-cd ml-basic/1
 ```
 * Copy the frequency report file :
 ```
@@ -170,3 +168,4 @@ This will make a SQLite database file in the folder called `ml.vst.learnings`
 ```
 varnamc.rb -s ml --export-full -d .
 ```
+* There will be sometimes be more than one output. These outputs will be different versions of our pack. The outputs are sorted according to confidence. Less important words end up on last files. So, `0.words.txt` will have the words of most importance.
