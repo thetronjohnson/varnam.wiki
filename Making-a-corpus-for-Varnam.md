@@ -84,4 +84,4 @@ Depending on where the data is collected from, we can divide these frequency rep
 You will need to find ways to scrape data from websites (Python is mostly used for this) or use public datasets. Some scrapers :
 * [luca.co.in scraper](https://github.com/joicemjoseph/luca-science-dictionary-scraper)
 * [Newspaper website scraper](https://github.com/vanangamudi/newspaper-crawler-scripts)
-* [Instagram scraper]()
+* [Instagram scraper](https://gist.github.com/subins2000/3e0934fd6f62483e3d0a65852515e4f0)
