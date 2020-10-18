@@ -93,7 +93,7 @@ To remove same words from first frequency report :
 ```
 awk 'NR==FNR{a[$1]=1;next}!a[$1]' wikipedia-frequency-report.txt luca-frequency-report.txt > luca.txt
 ```
-Now `luca.txt` will only have words from `luca-frequency-report.txt` that is not in `wikipedia-frequency-report.txt`. This file can then be renamed `ml-luca-pack` and shared.
+Now `luca.txt` will only have words from `luca-frequency-report.txt` that is not in `wikipedia-frequency-report.txt`. This file can then be renamed `ml-luca-pack` and shared. Doing so, we can assume that `ml-luca-pack` will only have **Science related words**.
 
 ### Gather Data
 
