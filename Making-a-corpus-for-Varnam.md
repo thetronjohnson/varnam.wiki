@@ -58,11 +58,18 @@ This import will be considerably faster than importing using the learn methods a
 ml-wikipedia-article-india.txt
 ml-wikipedia-article-kerala.txt
 ```
+  How to gather data ? See section below
 * Use [this instruction](https://gitlab.com/smc/corpus/-/blob/master/tools/word-frequency-analyze.md) to make a frequency report file from the previous `.txt` files.
   * [Cleanup of `.txt` files](https://gitlab.com/smc/corpus/-/blob/master/tools/corpora-cleanup.sed) is required to make the frequency output better. This can include fixing Unicode problems, common errors like :
     * Using 0 instead of anusvaram ( ം)
     * Using [Malayalam numeral](https://en.wikipedia.org/wiki/Malayalam_script#Numeral_System) ൪ (4) instead of ർ (both are visually similar BUT **very different meanings**, `പയർ != പയ൪`).
-  * The frequency calculation is a **time consuming process** depending on number of files and content, so make sure input data is alright before doing it.
+  * The frequency calculation is a **time consuming process** depending on number of files and content, so make sure input data is alright before doing it. What that script does :
+    * Remove all characters except Malayalam Unicode block characters & ZWJ & NZWJ
+    * Remove unwanted newlines, whitespaces
+    * Make each line have a single word
+    * Sort
+    * Count unique occurences (frequency) of words
+    * Sort by the occurence number (frequency)
 
 The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. Such files are available here (for now):
 * https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
@@ -70,4 +77,11 @@ The output `report.txt` will have the format we need to import to Varnam. This f
 
 Depending on where the data is collected from, we can divide these frequency report files. Examples: 
 * `ml-wikipedia-pack` (Words sourced from wikipedia)
-* `ml-luca-pack` (Science related words sourced from [luca.co.in](https://github.com/joicemjoseph/luca-science-dictionary-scraper))
+* `ml-luca-pack` (Science related words sourced from [luca.co.in](https://luca.co.in))
+
+### Gather Data
+
+You will need to find ways to scrape data from websites (Python is mostly used for this) or use public datasets. Some scrapers :
+* [luca.co.in scraper](https://github.com/joicemjoseph/luca-science-dictionary-scraper)
+* [Newspaper website scraper](https://github.com/vanangamudi/newspaper-crawler-scripts)
+* [Instagram scraper]()
