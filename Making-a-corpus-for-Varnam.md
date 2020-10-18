@@ -5,6 +5,11 @@
 * Frequency: How much a certain word is occuring
 * Confidence: When varnam predicts, it picks words sorted by the highest confidence. This value of a word increases as user chooses it more [This process is called varnam learn].
 
+## Prerequisites
+
+* Install [libvarnam](https://github.com/varnamproject/libvarnam)
+* `varnamc` should work. You'll need to install Ruby for this.
+
 ## Importing New Words Into Varnam
 
 ### Ordinary File [Learn]
