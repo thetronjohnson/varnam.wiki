@@ -50,3 +50,20 @@ The exported files can be imported to another Varnam installation with :
 varnamc -s ml --import-learnings-from 0.words.txt
 ```
 This import will be considerably faster than importing using the learn methods above.
+
+## Making A Frequency File
+
+* Gather data from websites, social media etc. into `.txt` files. Sample :
+```
+ml-wikipedia-article-india.txt
+ml-wikipedia-article-kerala.txt
+```
+* Use [this instruction](https://gitlab.com/smc/corpus/-/blob/master/tools/word-frequency-analyze.md) to make a frequency report file from the previous `.txt` files.
+  * [Cleanup of `.txt` files](https://gitlab.com/smc/corpus/-/blob/master/tools/corpora-cleanup.sed) is required to make the frequency output better. This can include fixing Unicode problems, common errors like :
+    * Using 0 instead of anusvaram ( ം)
+    * Using [Malayalam numeral](https://en.wikipedia.org/wiki/Malayalam_script#Numeral_System) ൪ (4) instead of ർ (both are visually similar BUT **very different meanings**, `പയർ != പയ൪`).
+  * The frequency calculation is a **time consuming process** depending on number of files and content, so make sure input data is alright before doing it.
+
+The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. Such files are available here (for now):
+* https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
+* https://kde.smc.org.in:8123/packs/ml/ml-basic/ml-basic-1/download
