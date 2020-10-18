@@ -95,6 +95,12 @@ awk 'NR==FNR{a[$1]=1;next}!a[$1]' wikipedia-frequency-report.txt luca-frequency-
 ```
 Now `luca.txt` will only have words from `luca-frequency-report.txt` that is not in `wikipedia-frequency-report.txt`. This file can then be renamed `ml-luca-pack` and shared. Doing so, we can assume that `ml-luca-pack` will only have **Science related words**.
 
+To combine words from two frequency reports (`report1` & `report2`) :
+```
+awk '{ count[$1] += $2 } END { for(elem in count) print elem, count[elem] }' report1 report2 | sort -gr -t " " -k 2 > report
+```
+Now, `report` will have combined result. The frequency count will be summed up too.
+
 ### Gather Data
 
 You will need to find ways to scrape data from websites (Python is mostly used for this) or use public datasets. Some scrapers :
