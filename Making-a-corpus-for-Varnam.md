@@ -79,6 +79,7 @@ ml-wikipedia-article-kerala.txt
   * Remove words that have less frequency (Perhaps lesser than 40 or 50 ?)
   * Some words that have spelling mistakes might reach a higher frequency, find them and remove
   * Remember that errored words will later turn out to be suggestions in varnam, so be cautious ! :)
+  * Remove words that are already collected. See below
 
 The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. Such files are available here (for now):
 * https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
@@ -87,6 +88,12 @@ The output `report.txt` will have the format we need to import to Varnam. This f
 Depending on where the data is collected from, we can divide these frequency report files. Examples: 
 * `ml-wikipedia-pack` (Words sourced from wikipedia)
 * `ml-luca-pack` (Science related words sourced from [luca.co.in](https://luca.co.in))
+
+To remove same words from first frequency report :
+```
+awk 'NR==FNR{a[$1]=1;next}!a[$1]' wikipedia-frequency-report.txt luca-frequency-report.txt > luca.txt
+```
+Now `luca.txt` will only have words from `luca-frequency-report.txt` that is not in `wikipedia-frequency-report.txt`. This file can then be renamed `ml-luca-pack` and shared.
 
 ### Gather Data
 
