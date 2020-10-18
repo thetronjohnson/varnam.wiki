@@ -7,8 +7,8 @@
 
 ## Prerequisites
 
-* Install [libvarnam](https://github.com/varnamproject/libvarnam)
-* `varnamc` should work. You'll need to install Ruby for this.
+* Install [libvarnam fork](https://github.com/subins2000/libvarnam/tree/merge-all-mychanges)
+* `varnamc.rb` should work. You'll need to install Ruby for this.
 
 ## Importing New Words Into Varnam
 
@@ -110,13 +110,11 @@ ml-wikipedia-article-kerala.txt
   * Remember that errored words will later turn out to be suggestions in varnam, so be cautious ! :)
   * Remove words that are already collected. See below
 
-The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. Such files are available here (for now):
-* https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
-* https://kde.smc.org.in:8123/packs/ml/ml-basic/ml-basic-1/download
+The output `report.txt` will have the format we need to import to Varnam. This file can then be shared to anyone. But, since the learning process is slow, it's better to share trained files.
 
 Depending on where the data is collected from, we can divide these frequency report files. Examples: 
-* `ml-wikipedia-pack` (Words sourced from wikipedia)
-* `ml-luca-pack` (Science related words sourced from [luca.co.in](https://luca.co.in))
+* `wikipedia-frequency-report.txt` (Words sourced from wikipedia)
+* `luca-frequency-report.txt` (Science related words sourced from [luca.co.in](https://luca.co.in))
 
 To remove same words from first frequency report :
 ```
@@ -141,3 +139,34 @@ Public datasets:
 * [AI4Bharat-IndicNLP Dataset](https://github.com/AI4Bharat/indicnlp_corpus)
 * [IndicNLP](https://indicnlp.org/)
 * [SMC Corpus](https://gitlab.com/smc/corpus/-/tree/master)
+
+## Making New Packs
+
+Doing a Varnam export will export all the files in the database. Instead, we're gonna make separate trained files. These files are then made as packs. Example packs :
+* https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
+* https://kde.smc.org.in:8123/packs/ml/ml-basic/ml-basic-1/download (Download pack ml-basic's 1st version)
+
+Here are the steps to make a trained file :
+* Make a folder for our pack (`ml-basic`)
+```
+mkdir ml-basic
+mkdir ml-basic/1 # first version of the pack
+cd ml-basic/1
+```
+* Copy the frequency report file :
+```
+cp <path-to-frequency-report.txt> ./report.txt
+```
+* Set Varnam environment variables :
+```bash
+export VARNAM_SUGGESTIONS_DIR=$(realpath .)
+```
+* Make Varnam learn from the report :
+```
+varnamc -s ml --learn-from report.txt
+```
+This will make a SQLite database file in the folder called `ml.vst.learnings`
+* Export the learnings from the file :
+```
+varnamc.rb -s ml --export-full -d .
+```
