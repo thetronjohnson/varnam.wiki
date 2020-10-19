@@ -7,8 +7,7 @@
 
 ## Prerequisites
 
-* Install [libvarnam fork](https://github.com/subins2000/libvarnam/tree/merge-all-mychanges)
-* `varnamc.rb` should work. You'll need to install Ruby for this.
+* Install [libvarnam fork](https://github.com/subins2000/libvarnam/tree/merge-all-mychanges) [branch merge-all-mychanges]
 
 ## Importing New Words Into Varnam
 
@@ -46,7 +45,7 @@ Importing words using the two options above can be slow depending on the number 
 An alternative is to import trained files. A trained file is an output from an existing Varnam installation. You can get an export from your Varnam installation with :
 ```bash
 mkdir folder
-varnamc -s ml --export-full -d folder
+varnamc -s ml --export-full folder
 ```
 Exporting might take a lot of time depending on the amount of words your Varnam installation have. The exported file is in JSON format. Sample :
 ```json
@@ -166,7 +165,7 @@ varnamc -s ml --learn-from report
 This will make a SQLite database file in the folder called `ml.vst.learnings`
 * Export the learnings from the file :
 ```
-varnamc.rb -s ml --export-full -d .
+varnamc -s ml --export-full .
 ```
 There will be sometimes be more than one output. These outputs will be different versions of our pack. The outputs are sorted according to confidence. Less important words end up on last files. So, `0.words.txt` will have the words of most importance.
 * Change filenames according to our pack :
