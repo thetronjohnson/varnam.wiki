@@ -145,7 +145,7 @@ Doing a Varnam export will export all the files in the database. Instead, we're 
 * https://kde.smc.org.in:8123/packs/ml (All Malayalam language packs)
 * https://kde.smc.org.in:8123/packs/ml/ml-basic/ml-basic-1/download (Download pack ml-basic's 1st version)
 
-Here are the steps to make a trained file :
+Here are the steps to make a pack :
 * Make a folder for our pack (`ml-basic`)
 ```
 mkdir ml-basic
