@@ -172,7 +172,7 @@ There will be sometimes be more than one output. These outputs will be different
 * Change filenames according to our pack :
 ```bash
 export PACK_PREFIX=ml-basic-
-i=0; find . -type f -name "*words.txt" | sort -V | while read filename; do mv $filename $PACK_PREFIX$i; i=$(($i+1)); done;
+i=1; find . -type f -name "*words.txt" | sort -V | while read filename; do mv $filename $PACK_PREFIX$i; i=$(($i+1)); done;
 ```
 This will change filenames like this :
 ```
@@ -185,20 +185,32 @@ This will change filenames like this :
 {
   "identifier": "ml-basic",
   "name": "Malayalam Basic",
-  "description": "Collection of basic Malayalam words sourced from Wikipedia",
+  "description": "Collection of Malayalam words sourced from Wikipedia",
   "lang": "ml",
   "versions": [
     {
       "identifier": "ml-basic-1",
       "version": 1,
-      "description": "Words with more than confidence 254",
-      "size": 1600597
+      "description": "Words with highest confidence",
+      "size": 12481353
     },
     {
       "identifier": "ml-basic-2",
       "version": 2,
-      "description": "Words with lesser than confidence 100",
-      "size": 1600597
+      "description": "Words with confidence lesser than 95",
+      "size": 11814988
+    },
+    {
+      "identifier": "ml-basic-3",
+      "version": 3,
+      "description": "Words with confidence lesser than 3",
+      "size": 10461558
+    },
+    {
+      "identifier": "ml-basic-4",
+      "version": 4,
+      "description": "Words with confidence 1",
+      "size": 7556327
     }
   ]
 }
@@ -206,5 +218,5 @@ This will change filenames like this :
 The value of `size` is in bytes (Use `ls -la` to get size in bytes). The description for each version can be made according to the file's contents. Open the file and find the highest confidence value (will be in the first line itself).
 * That's it! You've successfully made a pack, now zip the files and send it to Varnam maintainer :
 ```
-zip pack.zip pack.json *
+zip pack.zip pack.json report ml-*
 ```
