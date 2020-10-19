@@ -4,6 +4,7 @@
 * ml: Malayalam scheme identifier. Varnam scheme identifier doesn't necessarily need to be a [language code](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes). Example: `ml-inscript` scheme exists too (for Malayalam with inscript layout).
 * Frequency: How much a certain word is occuring
 * Confidence: When varnam predicts, it picks words sorted by the highest confidence. This value of a word increases as user chooses it more [This process is called varnam learn].
+* Pack: A language pack is a new feature in Varnam. A language pack is a set of trained varnam files that can be imported into any Varnam instance. Public packs: https://kde.smc.org.in:8123/packs/ml
 
 ## Prerequisites
 
