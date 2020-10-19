@@ -153,7 +153,7 @@ mkdir ml-basic
 ```
 * Copy the frequency report file :
 ```
-cp <path-to-frequency-report.txt> ./report.txt
+cp <path-to-frequency-report.txt> ./report
 ```
 * Set Varnam environment variables :
 ```bash
@@ -161,11 +161,50 @@ export VARNAM_SUGGESTIONS_DIR=$(realpath .)
 ```
 * Make Varnam learn from the report :
 ```
-varnamc -s ml --learn-from report.txt
+varnamc -s ml --learn-from report
 ```
 This will make a SQLite database file in the folder called `ml.vst.learnings`
 * Export the learnings from the file :
 ```
 varnamc.rb -s ml --export-full -d .
 ```
-* There will be sometimes be more than one output. These outputs will be different versions of our pack. The outputs are sorted according to confidence. Less important words end up on last files. So, `0.words.txt` will have the words of most importance.
+There will be sometimes be more than one output. These outputs will be different versions of our pack. The outputs are sorted according to confidence. Less important words end up on last files. So, `0.words.txt` will have the words of most importance.
+* Change filenames according to our pack :
+```bash
+export PACK_PREFIX=ml-basic-
+i=0; find . -type f -name "*words.txt" | sort -V | while read filename; do mv $filename $PACK_PREFIX$i; i=$(($i+1)); done;
+```
+This will change filenames like this :
+```
+0.words.txt -> ml-basic-1
+1.words.txt -> ml-basic-2
+2.words.txt -> ml-basic-3
+```
+* Make a file `pack.json` containing information about the pack :
+```
+{
+  "identifier": "ml-basic",
+  "name": "Malayalam Basic",
+  "description": "Collection of basic Malayalam words sourced from Wikipedia",
+  "lang": "ml",
+  "versions": [
+    {
+      "identifier": "ml-basic-1",
+      "version": 1,
+      "description": "Words with more than confidence 254",
+      "size": 1600597
+    },
+    {
+      "identifier": "ml-basic-2",
+      "version": 2,
+      "description": "Words with lesser than confidence 100",
+      "size": 1600597
+    }
+  ]
+}
+```
+The value of `size` is in bytes (Use `ls -la` to get size in bytes). The description for each version can be made according to the file's contents. Open the file and find the highest confidence value (will be in the first line itself).
+* That's it! You've successfully made a pack, now zip the files and send it to Varnam maintainer :
+```
+zip pack.zip pack.json *
+```
