@@ -159,11 +159,19 @@ cp <path-to-frequency-report.txt> ./report
 ```bash
 export VARNAM_SUGGESTIONS_DIR=$(realpath .)
 ```
+This makes Varnam store the learnings in the current folder. Any further varnam commands won't reflect on your system's varnam installation. The system varnam's storage (learnings) file is at `/home/<user>/.local/share/varnam/suggestions/ml.vst.learnings`.
+
+If you do `varnamc -s ml -t hello`, you will get only 1 suggestion because the current folder's varnam learnings file doesn't have anything in it. Let's teach some words in the next step
 * Make Varnam learn from the report :
 ```
 varnamc -s ml --learn-from report
 ```
-This will make a SQLite database file in the folder called `ml.vst.learnings`
+This will make a SQLite database file in the current folder called **`ml.vst.learnings`**
+* You can also make Varnam use a specific pattern for a word :
+```
+varnamc -s ml --train firefox=ഫയർഫോക്സ്
+```
+This also gets stored in the `ml.vst.learnings` file.
 * Export the learnings from the file :
 ```
 varnamc -s ml --export-full .
