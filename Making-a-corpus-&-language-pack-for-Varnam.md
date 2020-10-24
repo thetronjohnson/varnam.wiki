@@ -171,7 +171,7 @@ This will make a SQLite database file in the current folder called **`ml.vst.lea
 ```
 varnamc -s ml --train firefox=ഫയർഫോക്സ്
 ```
-This also gets stored in the `ml.vst.learnings` file.
+This also gets stored in the `ml.vst.learnings` file. To import such words from a file, use `varnamc --train-from`
 * Export the learnings from the file :
 ```
 varnamc -s ml --export-full .
