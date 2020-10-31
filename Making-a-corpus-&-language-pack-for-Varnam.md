@@ -180,14 +180,15 @@ There will be sometimes be more than one output. These outputs will be different
 * Change filenames according to our pack :
 ```bash
 export PACK_PREFIX=ml-basic-
-i=1; find . -type f -name "*words.txt" | sort -V | while read filename; do mv $filename $PACK_PREFIX$i; i=$(($i+1)); done;
+i=1; find . -type f -name "*words.txt" | sort -V | while read filename; do mv $filename $PACK_PREFIX$i.vpf; i=$(($i+1)); done;
 ```
 This will change filenames like this :
 ```
-0.words.txt -> ml-basic-1
-1.words.txt -> ml-basic-2
-2.words.txt -> ml-basic-3
+0.words.txt -> ml-basic-1.vpf
+1.words.txt -> ml-basic-2.vpf
+2.words.txt -> ml-basic-3.vpf
 ```
+VPF is Varnam Pack File. It's basically just a text file with a fancy extension
 * Make a file `pack.json` containing information about the pack :
 ```
 {
